@@ -1,16 +1,14 @@
 package kh.edu.istad.bo1m1restfulapi.controller;
 
+import kh.edu.istad.bo1m1restfulapi.dto.UserCreateRequest;
 import kh.edu.istad.bo1m1restfulapi.dto.UserResponse;
-import kh.edu.istad.bo1m1restfulapi.model.User;
-import kh.edu.istad.bo1m1restfulapi.repository.UserRepository;
 import kh.edu.istad.bo1m1restfulapi.service.UserService;
 import lombok.RequiredArgsConstructor;
-import org.apache.catalina.realm.UserDatabaseRealm;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.http.HttpStatus;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import java.util.UUID;
 
 @RestController
 @RequestMapping("/api/v1/users")
@@ -18,6 +16,19 @@ import java.util.List;
 
 public class UserCotroller {
     private final UserService userService;
+
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    @DeleteMapping("/{id}")
+    public void deleteById(@PathVariable UUID id) {
+        userService.deletById(id);
+    }
+
+    @ResponseStatus(HttpStatus.CREATED) // customize response status code
+    @PostMapping
+    public UserResponse create(@RequestBody UserCreateRequest userCreateRequest) {
+        return userService.create(userCreateRequest);
+    }
+
     @GetMapping
     public List<UserResponse> getAll() {
         return userService.getAll();

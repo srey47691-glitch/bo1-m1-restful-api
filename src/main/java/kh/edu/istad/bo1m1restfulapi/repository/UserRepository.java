@@ -1,27 +1,43 @@
 package kh.edu.istad.bo1m1restfulapi.repository;
 
 import kh.edu.istad.bo1m1restfulapi.model.User;
+import org.springframework.stereotype.Repository;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 
 @RestController
 @RequestMapping
 
-
+@Repository
 public class UserRepository {
     private  List<User> users;
-    public  UserRepository() {
-        users =List.of(
-                new User(UUID.randomUUID(), "admin", "qwer" , "example@gmail.com", true),
-                new User(UUID.randomUUID(), "admin1", "qwer" , "example1@gmail.com", true)
+    public  UserRepository()
+ {
+        User user1 = new User(UUID.randomUUID(), "admin", "qwer", "Administrator", true);
+        User user2 = new User(UUID.randomUUID(), "editor", "qwer", "Editor", true);
+        User user3 = new User(UUID.randomUUID(), "customer", "qwer", "Chan Dara", true);
+        users = new ArrayList<>();
+        users.add(user1);
+        users.add(user2);
+        users.add(user3);
+    }
+    public boolean checkById(UUID id){
+        return  users.stream()
+                .anyMatch(user -> user.getId().equals(id));
+    }
 
-        );
+    public List<User>selectAll(){
+     return users;
+    }
+    public void   insertOne(User user){
+        users.add(user);
 
     }
-public List<User>selectAll(){
-   return users;
-}
+    public void  deleteOne(UUID id){
+        users.removeIf(user -> user.getId().equals(id));
+    }
 }
