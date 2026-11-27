@@ -17,6 +17,7 @@ import java.util.UUID;
 public class UserCotroller {
     private final UserService userService;
 
+
     @ResponseStatus(HttpStatus.NO_CONTENT)
     @DeleteMapping("/{id}")
     public void deleteById(@PathVariable UUID id) {
@@ -35,6 +36,13 @@ public class UserCotroller {
 
 
     }
+    @GetMapping("/{id}")
+    public UserResponse getById(@PathVariable UUID id){
+        return  userService.getById(id);
+
+    }
 
 
 }
+
+

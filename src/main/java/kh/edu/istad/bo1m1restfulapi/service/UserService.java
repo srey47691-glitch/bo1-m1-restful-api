@@ -6,11 +6,9 @@ import kh.edu.istad.bo1m1restfulapi.model.User;
 
 import java.util.List;
 import java.util.UUID;
-
 public interface UserService {
     void deletById(UUID id);
     UserResponse create(UserCreateRequest userCreateRequest);
-
     List<UserResponse> getAll();
-    User getById(UUID id);
+    UserResponse getById(UUID id);
 }
