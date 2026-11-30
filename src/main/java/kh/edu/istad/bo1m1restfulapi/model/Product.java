@@ -33,7 +33,7 @@ public class Product {
     private Boolean isAvailable;
 
     @ManyToOne
-    private Category categoy;
+    private Category category;
 
 
 }

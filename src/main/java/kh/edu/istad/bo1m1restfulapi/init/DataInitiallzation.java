@@ -6,6 +6,8 @@ import kh.edu.istad.bo1m1restfulapi.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
 
+import java.util.List;
+
 @Component
 @RequiredArgsConstructor
 public class DataInitiallzation {
@@ -34,6 +36,7 @@ public class DataInitiallzation {
             user3.setUsername("Baung");
             user3.setPassword("qwer");
             user3.setIsActive(true);
+            userRepository.saveAll(List.of(user,user,user2,user3));
 
         }
     }
